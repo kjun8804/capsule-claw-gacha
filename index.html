@@ -1,0 +1,149 @@
+﻿<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Capsule Claw Gacha</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <strong>Capsule Claw</strong>
+            <span>온라인 중복 없는 가챠</span>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button class="ghost-button" id="historyButton" type="button">
+            뽑힌 리스트
+            <span id="pickedCount">0</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="setup-panel" aria-label="가챠 설정">
+          <div class="panel-heading">
+            <p>STEP 01</p>
+            <h1 id="modeTitle">최대 200개 리스트를 캡슐로 만들기</h1>
+          </div>
+
+          <div class="mode-tabs" role="tablist" aria-label="가챠 방식 선택">
+            <button class="mode-tab active" id="nameModeButton" type="button" role="tab" aria-selected="true">
+              이름 리스트
+            </button>
+            <button class="mode-tab" id="prizeModeButton" type="button" role="tab" aria-selected="false">
+              등수 입력
+            </button>
+          </div>
+
+          <div class="mode-panel" id="nameModePanel">
+            <label class="list-field">
+              <span>한 줄에 하나씩 입력하거나 이름, 이름처럼 쉼표로 구분해 입력하세요. 엑셀 등 표에서 리스트를 복붙해도 됩니다.</span>
+              <textarea
+                id="nameInput"
+                maxlength="5000"
+                placeholder="참가자 001&#10;참가자 002&#10;참가자 003, 참가자 004"
+              ></textarea>
+            </label>
+
+            <div class="input-footer">
+              <span id="itemCount">0 / 200</span>
+              <button class="primary-button" id="buildButton" type="button">캡슐 넣기</button>
+            </div>
+
+            <div class="quick-row">
+              <button class="text-button" id="sampleButton" type="button">샘플 채우기</button>
+              <button class="reset-action" id="resetButton" type="button">리셋</button>
+            </div>
+          </div>
+
+          <div class="mode-panel" id="prizeModePanel" hidden>
+            <div class="prize-heading">
+              <span>등수와 개수 입력</span>
+              <button class="text-button" id="addPrizeButton" type="button">등수 추가</button>
+            </div>
+            <div class="prize-list" id="prizeList"></div>
+
+            <div class="input-footer">
+              <span id="prizeCount">0 / 200</span>
+              <button class="primary-button" id="buildPrizeButton" type="button">등수 캡슐 넣기</button>
+            </div>
+
+            <div class="quick-row">
+              <button class="reset-action align-right" id="resetPrizeButton" type="button">리셋</button>
+            </div>
+          </div>
+
+          <div class="status-card">
+            <span>남은 캡슐</span>
+            <strong id="remainingCount">0</strong>
+            <small id="statusHint">리스트 개수와 캡슐 개수는 항상 같습니다.</small>
+          </div>
+        </section>
+
+        <section class="machine-area" aria-label="가챠 기계">
+          <div class="machine">
+            <div class="machine-sign">
+              <span>CAPSULE CLAW</span>
+              <small id="machineHint">원하는 캡슐을 클릭하세요</small>
+            </div>
+
+            <div class="glass">
+              <div class="rail"></div>
+              <div class="claw" id="claw" aria-hidden="true">
+                <span class="cable"></span>
+                <span class="head"></span>
+                <span class="arm left"></span>
+                <span class="arm right"></span>
+              </div>
+              <div class="capsule-bin" id="capsuleBin">
+                <div class="empty-state" id="emptyState">
+                  왼쪽에서 방식을 선택하고 캡슐을 넣어주세요.
+                </div>
+              </div>
+            </div>
+
+            <div class="control-deck">
+              <div class="joystick" aria-hidden="true"><span></span></div>
+              <div class="screen">
+                <span id="machineStatus">대기 중</span>
+              </div>
+              <button class="round-button" id="shuffleButton" type="button" aria-label="캡슐 섞기"></button>
+            </div>
+          </div>
+
+          <aside class="result-stage" id="resultStage" aria-live="polite">
+            <span class="result-label">RESULT</span>
+            <div class="opened-capsule" id="openedCapsule" hidden>
+              <span></span>
+              <span></span>
+            </div>
+            <strong id="resultText">아직 뽑지 않았습니다</strong>
+            <p id="resultHelp">캡슐을 직접 선택하면 집게가 와서 뽑아줍니다.</p>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="historyModal" hidden>
+      <section class="history-modal" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+        <header>
+          <div>
+            <p>DRAW HISTORY</p>
+            <h2 id="historyTitle">지금까지 뽑힌 리스트</h2>
+          </div>
+          <button class="close-button" id="closeHistoryButton" type="button" aria-label="닫기">×</button>
+        </header>
+        <ol id="historyList" class="history-list"></ol>
+        <p class="history-empty" id="historyEmpty">아직 뽑힌 항목이 없습니다.</p>
+      </section>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
